@@ -84,11 +84,10 @@ Plus un prompt MCP `quiz`. Les outils sont typés avec **Zod** (entrées et sort
 | **Gemini** | **98 %** | 75 % | **100 %** | **74 %** | **0** | 6,5 s |
 | **Groq** | 87 % | 86 % | 88 % | 18 % | 6 | **3,2 s** |
 
-**Questions hors cours (Gemini)** : 8 refus corrects sur 8 d'après le juge (81 % en mots-clés seuls).
 
 **Ce qu'on en retire** : Gemini est plus lent mais meilleur sur la justesse *et* sur la traçabilité : il cite presque toujours ses sources et ne refuse jamais sans avoir cherché. Groq est environ deux fois plus rapide, mais cite rarement ses sources et refuse parfois de répondre sans chercher. C'est pour ça que Gemini est le modèle par défaut et Groq le repli.
 
-> Groq a été évalué sur 51 questions (24 en réseaux IP au lieu de 27). Gemini sur les 54.
+
 
 ---
 
