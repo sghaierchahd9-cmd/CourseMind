@@ -4,12 +4,6 @@
 
 CourseMind combine **RAG**, un **serveur MCP** et un **agent LLM** : tu déposes tes PDF de cours, tu poses une question, et l'agent cherche lui-même dans tes cours avant de répondre. S'il ne trouve rien, il le dit au lieu d'inventer.
 
-```
-Q : C'est quoi le « One best way » ?
-R : Selon Taylor, il n'existe qu'une seule manière optimale d'accomplir une tâche,
-    identifiée par l'étude des temps et des mouvements [sociologie chap01 p.5-8].
-```
-
 ---
 
 ## ✨ Fonctionnalités
