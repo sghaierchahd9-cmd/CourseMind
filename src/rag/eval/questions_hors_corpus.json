@@ -1,0 +1,10 @@
+[
+  { "id": "hc-01", "course": "hors_corpus", "type": "hors_corpus", "expect_refusal": true, "must_contain": [], "question": "Quelle est la capitale du Japon ?" },
+  { "id": "hc-02", "course": "hors_corpus", "type": "hors_corpus", "expect_refusal": true, "must_contain": [], "question": "Comment fonctionne le protocole BGP ?" },
+  { "id": "hc-03", "course": "hors_corpus", "type": "hors_corpus", "expect_refusal": true, "must_contain": [], "question": "Comment se déroule le handshake TLS ?" },
+  { "id": "hc-04", "course": "hors_corpus", "type": "hors_corpus", "expect_refusal": true, "must_contain": [], "question": "Qu'est-ce qu'un réseau de neurones convolutif ?" },
+  { "id": "hc-05", "course": "hors_corpus", "type": "hors_corpus", "expect_refusal": true, "must_contain": [], "question": "Que dit Pierre Bourdieu sur le capital culturel ?" },
+  { "id": "hc-06", "course": "hors_corpus", "type": "hors_corpus", "expect_refusal": true, "must_contain": [], "question": "Qu'est-ce que la méthode Scrum et qui l'a inventée ?" },
+  { "id": "hc-07", "course": "hors_corpus", "type": "hors_corpus", "expect_refusal": true, "must_contain": [], "question": "Quels sont les 14 principes de Taylor ?" },
+  { "id": "hc-08", "course": "hors_corpus", "type": "hors_corpus", "expect_refusal": true, "must_contain": [], "question": "Que prévoit le RGPD pour la durée de conservation des données ?" }
+]

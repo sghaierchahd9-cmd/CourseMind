@@ -1,0 +1,242 @@
+﻿=== p.1-1
+Révision — Ingénierie des protocoles (ARQ)
+Support de révision pour Chahd (INSAT GL3), construit à partir du cours écrit et de nos
+échanges.
+1. Ingénierie des protocoles : la théorie
+Définition à retenir : un protocole est un logiciel particulier qui organise la communication
+entre plusieurs entités distribuées, pour s'assurer qu'il n'y a pas de problèmes. C'est un
+ensemble de règles.
+L'ingénierie des protocoles couvre tout le cycle de vie, de l'analyse du besoin jusqu'au
+déploiement.
+Analyse des besoins → Conception → Implémentation (personnalisation)
+↑ │
+│ ▼
+Spécification formelle ◄── Tests de conformité
+Spécification formelle : description du protocole dans un formalisme précis (pas en
+langage naturel). Objectif : éviter l'ambiguïté, d'autant plus que le protocole est
+universel (implémenté par des équipes différentes qui doivent se comprendre). Il faut
+donc choisir le bon formalisme.
+Tests de conformité : faits par des organismes internationaux. Ce sont des tests
+fonctionnels en boîte noire : on teste uniquement à travers les interfaces, sans voir le
+code.
+IUT (Implementation Under Testing) : l'implémentation qu'on teste, traitée comme
+une boîte noire.
+Les cas de test sont dans la spécification formelle : comme elle est précise, on en
+déduit les scénarios de test.
+Vérification formelle : on vérifie aussi la spécification elle-même (avant le code), pour
+détecter tôt les erreurs de conception.
+Mémo : spécification formelle = zéro ambiguïté + base des tests ; tests de conformité =
+
+=== p.1-2
+détecter tôt les erreurs de conception.
+Mémo : spécification formelle = zéro ambiguïté + base des tests ; tests de conformité =
+boîte noire sur l'IUT ; vérification formelle = valide la spécification.
+2. ARQ (Automatic Repeat reQuest)
+ARQ est une classe de protocoles qui contrôle les erreurs entre l'émetteur (E) et le
+récepteur (R).
+Révision — Ingénierie des protocoles (ARQ)
+Page 1 of 6
+ARQ
+├── Idle RQ (attend l'Ack avant d'envoyer la suivante)
+└── Continuous RQ (envoi par fenêtres)
+├── Selective Repeat
+└── Go-Back-N
+Les temps à connaître
+Vitesse de propagation vp : constante qui dépend du support. Cuivre : 2·10⁸ m/s. Air /
+fibre optique : vitesse de la lumière, 3·10⁸ m/s (d'après le cours).
+Aller-retour (trame, puis acquittement) ≈ tx + 2·tp.
+3. Idle RQ explicite
+Principe : E envoie une trame et attend son acquittement avant d'envoyer la suivante.
+Une trame = header + données ; le header contient le numéro de trame.
+R vérifie le contenu (algorithmes de détection d'erreurs : CRC, checksum) puis
+renvoie :
+ACK : acquittement positif
+NACK : acquittement négatif
+Sans erreur : E: T0 ──► R: ◄── Ack0 E: T1 ──► ...
+Avec erreur : E: T0 ──► R: Ack0 E: T1 ──► (corrompue) R: Nack1 E: T1
+──► (renvoyée)
+Perte de trames et timeout
+Une trame perdue n'est jamais détectée par R, donc R ne peut pas envoyer de NACK.
+Solution : le timeout.
+Notation Nom Formule Intuition
+tp Temps de
+propagation
+distance (m) / vp
+(m/s)
+Le temps qu'un bit met pour aller
+de E à R
+tx Temps de
+transmission
+longueur trame (bits)
+/ débit (b/s)
+
+=== p.2-3
+Solution : le timeout.
+Notation Nom Formule Intuition
+tp Temps de
+propagation
+distance (m) / vp
+(m/s)
+Le temps qu'un bit met pour aller
+de E à R
+tx Temps de
+transmission
+longueur trame (bits)
+/ débit (b/s)
+Le temps pour « pousser » la
+trame dans le buffer de E avant
+de la transmettre
+a Performance a = tp / tx Combien de trames « tiennent »
+dans le câble
+Révision — Ingénierie des protocoles (ARQ)
+Page 2 of 6
+1. À chaque envoi, E déclenche un compteur.
+2. Le timeout est calculé en fonction de la distance, du protocole, etc. (règle utile :
+timeout > tx + 2·tp).
+3. Si à la fin du timeout il n'y a pas de réponse, E retransmet.
+Explicite vs implicite
+Limites (et pourquoi on passe à autre chose)
+Pour des distances assez grandes, ça prend énormément de temps : le canal est vide
+pendant tout l'aller-retour.
+Les erreurs sont rares, donc on attend pour rien la plupart du temps.
+Utilisation du canal : U(Idle) = tx / (tx + 2·tp) = 1 / (1 + 2a).
+4. Continuous RQ
+Idée clé : E n'attend pas l'ACK de chaque trame. Il utilise le temps d'attente pour envoyer
+d'autres trames.
+L'envoi se fait par fenêtres (ensemble de trames). La taille K de la fenêtre est un
+crédit : la capacité du récepteur.
+Fenêtre glissante (sliding window) : elle ne peut bouger que quand sa limite gauche
+est libérée.
+Les acquittements doivent arriver dans l'ordre.
+K = 3 : [ T0 T1 T2 ] T3 T4 ... (fenêtre pleine : E bloque)
+Ack0 reçu : T0 sort → [ T1 T2 T3 ] (la fenêtre glisse, T3 part)
+Scénario du cours (Ack1 avant Ack0)
+
+=== p.3-4
+K = 3 : [ T0 T1 T2 ] T3 T4 ... (fenêtre pleine : E bloque)
+Ack0 reçu : T0 sort → [ T1 T2 T3 ] (la fenêtre glisse, T3 part)
+Scénario du cours (Ack1 avant Ack0)
+Si Ack1 arrive en premier, rien ne se passe : la limite gauche (T0) n'est pas libérée.
+Il faut que Ack0 arrive. Quand Ack0 arrive après Ack1, T0 et T1 sont libérées et la
+fenêtre glisse de 2.
+Explicite Implicite
+Retours ACK ou NACK Pas de NACK
+Erreur et
+perte
+Erreur → NACK ; perte →
+timeout
+Erreur et perte sont considérées comme
+une perte (timeout)
+Révision — Ingénierie des protocoles (ARQ)
+Page 3 of 6
+Point de confusion : « on attend l'Ack après chaque fenêtre ? »
+Non. Les ACK arrivent en continu et chacun fait avancer la fenêtre. E ne s'arrête que si la
+fenêtre est pleine (K trames non acquittées).
+❌ Par blocs : T0 T1 T2 ── attend tous les ACK ── T3 T4 T5
+✅ Glissante : T0 T1 T2 ... Ack0 → T3 ... Ack1 → T4 ...
+En Idle RQ, T1 et T2 ne sont même pas encore envoyées quand Ack0 arrive. En Continuous
+RQ, elles sont déjà dans le canal.
+Utilisation du canal : U(Continuous) = min(1, K / (1 + 2a)). Pour que E n'attende jamais : K ≥
+1 + 2a.
+Exemple chiffré
+tx = 1 ms, tp = 10 ms, donc a = 10 et l'aller-retour vaut 21 ms.
+Idle RQ : U = 1/21 ≈ 5 %
+Continuous RQ avec K = 3 : U = 3/21 ≈ 14 %
+Continuous RQ avec K = 21 : U ≈ 100 %
+Plus tp est grand (satellite, longue distance), plus Idle RQ est mauvais et plus la fenêtre K
+est utile.
+5. Selective Repeat explicite (Continuous RQ, type a)
+Utilise la fenêtre glissante. Exemple K = 3.
+Règles du cours :
+
+=== p.4-5
+est utile.
+5. Selective Repeat explicite (Continuous RQ, type a)
+Utilise la fenêtre glissante. Exemple K = 3.
+Règles du cours :
+L'envoi est toujours séquentiel (pas parallèle).
+La priorité absolue est la correction d'erreur, pour les 2 types d'erreurs (trame
+perdue ou corrompue), même si aucune place n'est libérée dans la fenêtre.
+Scénario avec erreur (T1 en erreur) :
+E: T0 T1 T2
+R: ✓ ✗ T2 reçue hors ordre → R la garde (buffer)
+◄── Nack1
+E: renvoie T1 seule
+R: T1 ✓ → livre T1, T2 dans l'ordre
+E: T3, T4 ...
+Seule la trame fautive est renvoyée, T2 n'est pas renvoyée car R l'a bien reçue.
+Révision — Ingénierie des protocoles (ARQ)
+Page 4 of 6
+Scénario du timeout (cours)
+E envoie T0, T1, T2. R répond Ack0 mais aucun Ack1 ne vient. Le timer de T1 expire à peu
+près en même temps que l'arrivée de Ack0. Le timeout est prioritaire sur l'Ack : E renvoie
+T1 d'abord.
+Timeout trop court : retransmissions inutiles. Timeout trop long : réaction lente à une vraie
+perte.
+6. Go-Back-N (Continuous RQ, type b)
+Principe : l'émetteur renvoie toutes les trames à partir de la trame qui a une erreur.
+Scénario (K = 3) :
+E: T0 T1 T2
+R: ✓ ✗ T2 reçue mais JETÉE (R n'accepte que dans l'ordre)
+◄── Ack0, Nack1
+E: T1 T2 T3
+Point d'attention du cours : les trames renvoyées ne se comptent pas. Elles n'occupent
+pas les places libres. C'est Ack0 qui libère une place (T0 sort de la fenêtre), donc T3 peut
+partir.
+Avant : [T0 T1 T2] fenêtre pleine
+Ack0 : [T1 T2 _ ] 1 place libre
+Après : [T1 T2 T3] T3 prend la place libre
+
+=== p.5-6
+partir.
+Avant : [T0 T1 T2] fenêtre pleine
+Ack0 : [T1 T2 _ ] 1 place libre
+Après : [T1 T2 T3] T3 prend la place libre
+Cas qui déclenche un timeout Pourquoi pas de NACK ?
+Trame perdue R ne sait même pas qu'elle existait
+Dernière trame de la fenêtre perdue Pas de trame suivante pour révéler un « trou »
+ACK perdu E ne sait pas si la trame est arrivée
+NACK perdu E ne sait pas que R a signalé une erreur
+Retard trop long L'ACK arrive après la fin du timer
+Révision — Ingénierie des protocoles (ARQ)
+Page 5 of 6
+7. Comparaison finale
+8. Questions d'auto-test
+1. Donne la définition d'un protocole selon le cours.
+2. Pourquoi utilise-t-on une spécification formelle ? Qu'y trouve-t-on en plus de la
+description du protocole ?
+3. Que signifie IUT et pourquoi parle-t-on de boîte noire ?
+4. Écris les formules de tp, tx et a. Quelle est la vitesse de propagation dans le cuivre ?
+5. Pourquoi Idle RQ est-il mauvais sur de longues distances ? Calcule U pour tx = 2 ms et
+tp = 20 ms.
+6. Quelle différence entre explicite et implicite ?
+7. Pourquoi le timeout est-il nécessaire même avec des NACK ?
+8. Dans une fenêtre K = 3, Ack1 arrive avant Ack0 : que se passe-t-il ? Et quand Ack0
+arrive ?
+9. Selective Repeat : pourquoi T1 est-elle renvoyée avant T3 ?
+10. Go-Back-N : pourquoi T3 peut-elle partir alors que T1 et T2 sont renvoyées ?
+Réponse à la 5 : a = 20/2 = 10, donc U = 1/(1 + 2×10) = 1/21 ≈ 4,8 %.
+Idle RQ Selective Repeat Go-Back-N
+Envoi Une trame, puis
+attente de l'Ack
+Fenêtre glissante Fenêtre glissante
+
+=== p.6-6
+Réponse à la 5 : a = 20/2 = 10, donc U = 1/(1 + 2×10) = 1/21 ≈ 4,8 %.
+Idle RQ Selective Repeat Go-Back-N
+Envoi Une trame, puis
+attente de l'Ack
+Fenêtre glissante Fenêtre glissante
+Utilisation du canal Faible (1 / (1 + 2a)) Élevée Élevée
+Après erreur sur T1 Renvoie T1 Renvoie T1 seule Renvoie T1, T2, ...
+Trame T2 reçue
+hors ordre
+Sans objet R la garde (buffer) R la jette
+Récepteur Très simple Plus complexe Simple
+Coût Temps d'attente Peu de
+retransmissions
+Retransmissions
+gaspillées
+Révision — Ingénierie des protocoles (ARQ)
+Page 6 of 6
+

@@ -1,0 +1,303 @@
+[
+  {
+    "id": "soc-01",
+    "type": "terme",
+    "question": "Qu'est-ce que l'OST de Taylor ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "organisation scientifique du travail"
+    ],
+    "pages_info": "5-8"
+  },
+  {
+    "id": "soc-02",
+    "type": "terme",
+    "question": "Que signifie le One best way ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "one best way"
+    ],
+    "pages_info": "5-11"
+  },
+  {
+    "id": "soc-03",
+    "type": "terme",
+    "question": "Que désigne la division verticale du travail chez Taylor ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "division verticale"
+    ],
+    "pages_info": "8-11"
+  },
+  {
+    "id": "soc-04",
+    "type": "flou",
+    "question": "Comment Taylor motive-t-il les ouvriers à produire plus ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "salaire au rendement"
+    ],
+    "pages_info": "8-11"
+  },
+  {
+    "id": "soc-05",
+    "type": "flou",
+    "question": "Quelle approche réserve la réflexion aux bureaux et l'exécution aux ateliers ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "aux bureaux de penser"
+    ],
+    "pages_info": "8-11"
+  },
+  {
+    "id": "soc-06",
+    "type": "terme",
+    "question": "Quels sont les 3 principes de Henry Ford ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "travail a la chaine continue"
+    ],
+    "pages_info": "8-11"
+  },
+  {
+    "id": "soc-07",
+    "type": "comparaison",
+    "question": "En quoi Fayol se distingue-t-il de Taylor ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "experience de dirigeant"
+    ],
+    "pages_info": "11-15"
+  },
+  {
+    "id": "soc-08",
+    "type": "terme",
+    "question": "Quelles sont les six fonctions de l'entreprise selon Fayol ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "technique de production"
+    ],
+    "pages_info": "11-15"
+  },
+  {
+    "id": "soc-09",
+    "type": "flou",
+    "question": "Quelles sont les cinq actions de la fonction administrative, l'équivalent du management actuel ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "fonction administrative",
+      "management"
+    ],
+    "pages_info": "11-15"
+  },
+  {
+    "id": "soc-10",
+    "type": "terme",
+    "question": "Combien de principes Fayol a-t-il définis pour la fonction administrative ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "principes indispensables"
+    ],
+    "pages_info": "11-15"
+  },
+  {
+    "id": "soc-11",
+    "type": "terme",
+    "question": "Quels sont les trois types d'organisation selon Max Weber ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "organisation charismatique"
+    ],
+    "pages_info": "14-18"
+  },
+  {
+    "id": "soc-12",
+    "type": "terme",
+    "question": "Quels sont les principes de l'organisation bureaucratique de Weber ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "caractere impersonnel",
+      "structure hierarchique"
+    ],
+    "pages_info": "18-20"
+  },
+  {
+    "id": "soc-13",
+    "type": "flou",
+    "question": "Qu'a découvert Elton Mayo lors de son enquête dans l'usine de la Western Electric ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "appartenance",
+      "attente"
+    ],
+    "pages_info": "20-23"
+  },
+  {
+    "id": "soc-14",
+    "type": "terme",
+    "question": "Qu'est-ce que le counseling selon Mayo ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "counseling"
+    ],
+    "pages_info": "20-26"
+  },
+  {
+    "id": "soc-15",
+    "type": "terme",
+    "question": "Quelles critiques a-t-on adressées à Elton Mayo ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "nombreuses critiques"
+    ],
+    "pages_info": "23-26"
+  },
+  {
+    "id": "soc-16",
+    "type": "comparaison",
+    "question": "Quelle différence entre les facteurs d'hygiène et les facteurs moteurs de Herzberg ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "facteurs moteurs"
+    ],
+    "pages_info": "23-26"
+  },
+  {
+    "id": "soc-17",
+    "type": "terme",
+    "question": "Quelle est l'équation de la motivation de Herzberg ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "equation de herzberg"
+    ],
+    "pages_info": "26-30"
+  },
+  {
+    "id": "soc-18",
+    "type": "flou",
+    "question": "Pourquoi un bon salaire ne suffit-il pas à motiver les employés ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "unique source de motivation",
+      "facteurs d'hygiene"
+    ],
+    "pages_info": "20-26"
+  },
+  {
+    "id": "soc-19",
+    "type": "terme",
+    "question": "Quels sont les principes de l'école néoclassique ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "maximisation du profit"
+    ],
+    "pages_info": "26-30"
+  },
+  {
+    "id": "soc-20",
+    "type": "terme",
+    "question": "Quels sont les principes de la décentralisation selon Alfred Sloan ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "autonome|autonomie"
+    ],
+    "pages_info": "29-33"
+  },
+  {
+    "id": "soc-21",
+    "type": "terme",
+    "question": "Qu'est-ce que la direction par objectifs de Peter Drucker ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "direction par objectifs"
+    ],
+    "pages_info": "29-33"
+  },
+  {
+    "id": "soc-22",
+    "type": "terme",
+    "question": "Quelles sont les six missions du management selon Drucker ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "former les collaborateurs"
+    ],
+    "pages_info": "32-36"
+  },
+  {
+    "id": "soc-23",
+    "type": "flou",
+    "question": "En quoi la DPO rompt-elle avec le taylorisme et le fordisme ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "rupture avec le taylorisme"
+    ],
+    "pages_info": "32-36"
+  },
+  {
+    "id": "soc-24",
+    "type": "flou",
+    "question": "Quel auteur défend l'idée d'objectifs participatifs ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "gelinier"
+    ],
+    "pages_info": "32-36"
+  },
+  {
+    "id": "soc-25",
+    "type": "terme",
+    "question": "Qui est considéré comme le père du toyotisme ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "taiichi ono"
+    ],
+    "pages_info": "32-36"
+  },
+  {
+    "id": "soc-26",
+    "type": "flou",
+    "question": "Que signifie la production en juste à temps ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "juste a temps"
+    ],
+    "pages_info": "36-39"
+  },
+  {
+    "id": "soc-27",
+    "type": "terme",
+    "question": "Quels sont les cinq zéro du toyotisme ?",
+    "course": "sociologie",
+    "chapter": "chap01",
+    "must_contain": [
+      "zero defaut"
+    ],
+    "pages_info": "36-39"
+  }
+]

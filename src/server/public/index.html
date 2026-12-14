@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>CourseMind — réviser avec ses cours</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="CourseMind, accueil">
+          <span class="brand-mark">C</span>
+          <span><strong>CourseMind</strong><small>INSAT · espace de révision</small></span>
+        </a>
+        <button id="newConversation" class="button button-primary new-chat">＋ Nouvelle conversation</button>
+
+        <section class="sidebar-section conversations-section">
+          <div class="section-heading"><span>CONVERSATIONS</span><span id="conversationCount" class="count">0</span></div>
+          <label class="sr-only" for="conversationCourseFilter">Filtrer les conversations par matière</label>
+          <select id="conversationCourseFilter" class="compact-select"><option value="">Toutes les matières</option></select>
+          <nav id="conversationList" class="conversation-list" aria-label="Conversations"></nav>
+          <p id="conversationEmpty" class="sidebar-empty">Tes conversations apparaîtront ici.</p>
+        </section>
+
+        <section class="sidebar-section course-section">
+          <div class="section-heading"><span>MES MATIÈRES</span></div>
+          <div id="courseList" class="course-list"><p class="muted small">Chargement des cours…</p></div>
+        </section>
+
+        <section class="sidebar-section tools-section">
+          <div class="section-heading"><span>OUTILS DE RÉVISION</span></div>
+          <details class="tool-card">
+            <summary><span class="tool-icon lavender">✦</span><span><strong>Générer un quiz</strong><small>QCM fondé sur un chapitre</small></span></summary>
+            <form id="quizForm" class="tool-form">
+              <label>Matière<select id="quizCourse" required></select></label>
+              <label>Chapitre<select id="quizChapter" required></select></label>
+              <label>Nombre de questions<input id="quizCount" type="number" min="3" max="15" value="5"></label>
+              <button class="button button-dark" type="submit">Créer mon QCM</button>
+              <p id="quizStatus" class="form-status" role="status"></p>
+            </form>
+          </details>
+          <details class="tool-card">
+            <summary><span class="tool-icon mint">↑</span><span><strong>Ajouter un cours PDF</strong><small>Depuis data/ ou ton ordinateur · 25 Mo max</small></span></summary>
+            <form id="ingestForm" class="tool-form">
+              <div class="upload-source-toggle" role="group" aria-label="Source du PDF">
+                <button class="source-mode active" type="button" data-ingestion-source="existing" aria-pressed="true">Déjà dans data/</button>
+                <button class="source-mode" type="button" data-ingestion-source="upload" aria-pressed="false">Depuis mon ordinateur</button>
+              </div>
+              <div id="existingPdfPanel">
+                <label>Fichier PDF<select id="pdfFile" required></select></label>
+              </div>
+              <div id="uploadPdfPanel" hidden>
+                <div id="pdfDropZone" class="pdf-drop-zone">
+                  <input id="pdfUploadFile" type="file" accept=".pdf,application/pdf" hidden>
+                  <span class="drop-icon">⇧</span>
+                  <strong>Glisse ton PDF ici</strong>
+                  <span class="drop-caption">ou</span>
+                  <button id="choosePdf" class="button button-outline" type="button">Parcourir les fichiers</button>
+                  <p id="uploadFileName" class="upload-file-name">PDF uniquement · 25 Mo maximum</p>
+                </div>
+              </div>
+              <label>Matière / dossier cible<input id="ingestCourse" list="ingestCourseOptions" pattern="[a-z0-9_]+" placeholder="ex. reseaux_ip" required><datalist id="ingestCourseOptions"></datalist><small>Choisis une matière existante ou saisis un nouveau slug (minuscules, chiffres, _).</small></label>
+              <p id="ingestTargetFolder" class="target-folder">Le PDF sera enregistré dans data/.</p>
+              <label>Chapitre<input id="ingestChapter" placeholder="chap05" pattern="chap[0-9]{2,3}" required></label>
+              <label>Titre<input id="ingestTitle" maxlength="120" placeholder="Ex. Routage" required></label>
+              <button class="button button-dark" type="submit">Indexer le PDF</button>
+              <p id="ingestStatus" class="form-status" role="status"></p>
+              <div id="ingestAction"></div>
+            </form>
+          </details>
+        </section>
+
+        <footer class="sidebar-footer"><span class="status-dot"></span> Tes cours, tes sources, tes révisions.</footer>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button id="mobileMenu" class="icon-button mobile-menu" aria-label="Ouvrir la navigation">☰</button>
+          <div class="breadcrumb"><span>ESPACE ÉTUDIANT</span><span class="breadcrumb-separator">/</span><strong id="conversationTitle">Nouvelle conversation</strong></div>
+          <div class="topbar-actions"><span class="secure-label"><span class="status-dot"></span> Corpus INSAT</span><button id="settingsToggle" class="button button-outline">⚙ <span>Configuration</span></button></div>
+        </header>
+
+        <div class="workspace">
+          <section class="chat-column" aria-label="Assistant de révision">
+            <div id="welcome" class="welcome">
+              <div class="welcome-icon">✳</div>
+              <p class="eyebrow">TON ASSISTANT DE RÉVISION</p>
+              <h1>On révise quoi<br><span>aujourd’hui&nbsp;?</span></h1>
+              <p class="welcome-copy">Pose une question sur tes cours. Chaque réponse s’appuie sur tes documents et indique ses pages sources.</p>
+              <div class="suggestions">
+                <button class="suggestion" data-prompt="Explique-moi les notions essentielles de ce chapitre."><span>✦</span> Explique les notions essentielles</button>
+                <button class="suggestion" data-prompt="Aide-moi à réviser avec quelques questions."><span>↗</span> Prépare une séance de révision</button>
+                <button class="suggestion" data-prompt="Résume les idées importantes de ce cours."><span>▤</span> Résume les idées importantes</button>
+              </div>
+            </div>
+            <div id="messages" class="messages" aria-live="polite"></div>
+            <div id="chatError" class="chat-error" role="alert" hidden></div>
+            <form id="chatForm" class="composer">
+              <label class="sr-only" for="messageInput">Ton message</label>
+              <textarea id="messageInput" rows="1" maxlength="1000" placeholder="Pose une question sur tes cours…" required></textarea>
+              <div class="composer-bottom"><span>Les réponses citent les documents du corpus</span><button id="sendButton" class="send-button" type="submit" aria-label="Envoyer">↑</button></div>
+            </form>
+            <p class="disclaimer">Vérifie les citations dans le cours avant un examen.</p>
+          </section>
+
+          <aside id="settingsPanel" class="settings-panel" aria-label="Configuration du chat" hidden>
+            <div class="panel-heading"><div><p class="eyebrow">PERSONNALISATION</p><h2>Ton espace de travail</h2></div><button id="settingsClose" class="icon-button" aria-label="Fermer">×</button></div>
+            <p class="panel-copy">Ces préférences sont enregistrées avec la conversation.</p>
+            <label>Fournisseur IA<select id="providerSelect"><option value="gemini">Gemini</option><option value="groq">Groq</option></select></label>
+            <label>Modèle<input id="modelInput" list="modelOptions" placeholder="Modèle par défaut"><datalist id="modelOptions"></datalist><small>Utilise un modèle pris en charge par le fournisseur choisi.</small></label>
+            <div class="field-row"><label>Matière<select id="filterCourse"></select></label><label>Chapitre<select id="filterChapter"></select></label></div>
+            <label for="topK">Passages consultés <span class="range-value"><span id="topKValue">5</span> passages</span></label>
+            <input id="topK" type="range" min="1" max="10" value="5">
+            <label class="switch-row"><span><strong>Reranking précis</strong><small>Plus pertinent, mais un peu plus lent</small></span><input id="rerankToggle" type="checkbox"><span class="switch"></span></label>
+            <label>Style de réponse<select id="modeSelect"><option value="direct">Réponse directe</option><option value="revision">Révision guidée</option><option value="detailed">Explication détaillée</option><option value="quiz">Questions de révision</option></select></label>
+            <div class="settings-divider"></div>
+            <label class="switch-row"><span><strong>Mémoire de conversation</strong><small>Utiliser l’historique dans les réponses</small></span><input id="memoryToggle" type="checkbox" checked><span class="switch"></span></label>
+            <label class="switch-row"><span><strong>Résumé automatique</strong><small>Garder un contexte compact après plusieurs échanges</small></span><input id="summaryToggle" type="checkbox" checked><span class="switch"></span></label>
+            <p id="settingsStatus" class="settings-status" role="status">Enregistrement automatique</p>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="sourceDialog" class="source-dialog">
+      <form method="dialog"><button class="icon-button dialog-close" aria-label="Fermer">×</button></form>
+      <p class="eyebrow">EXTRAIT DU COURS</p><h2 id="sourceTitle">Citation</h2><div id="sourceContent" class="source-content"></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+{
+  "0ca83c60f39e84d79997f0a5728c0775bc334b2a": {
+    "verdict": "incorrect",
+    "raison": "La réponse indique explicitement que l'utilisateur ne dispose pas des informations nécessaires pour répondre à la question.",
+    "judge": "gemini"
+  },
+  "55c41b1dbc408a44417080b090e24597019a885b": {
+    "verdict": "partiel",
+    "raison": "La réponse mentionne bien le sentiment d'appartenance, mais n'évoque pas explicitement la notion d'attente (ou l'effet Hawthorne lié à l'attention portée aux sujets).",
+    "judge": "gemini"
+  },
+  "576d7523e58871481baff5c48d83743066a7c308": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que l'émetteur n'attend pas tous les acquittements et explique le mécanisme de glissement de la fenêtre.",
+    "judge": "gemini"
+  },
+  "6560e75b08e48f325bc6eb664c3dd7f2730af0f5": {
+    "verdict": "correct",
+    "raison": "La réponse indique que les bureaux se chargent de la réflexion et les ateliers de l'exécution, correspondant à l'information attendue",
+    "judge": "groq"
+  },
+  "674a9f3dbea5685a0c7ab96d779b3fde914f9c53": {
+    "verdict": "correct",
+    "raison": "La réponse mentionne la fonction \"Technique (production)\" qui correspond à l'élément attendu \"technique de production\".",
+    "judge": "groq"
+  },
+  "32a0e7b9e0aa3b0b9b45cd12dffae47e221604e5": {
+    "verdict": "correct",
+    "raison": "La réponse mentionne explicitement la structure hiérarchique et décrit l'impersonnalité en précisant que l'autorité est liée à la fonction et non à la personne.",
+    "judge": "groq"
+  },
+  "3968356f06505664f7ec2540bae0fadb39ddd41c": {
+    "verdict": "correct",
+    "raison": "La réponse mentionne la notion d'appartenance (participation à une équipe) et l'effet de l'attention/attente (contre toute attente) découverts par Mayo.",
+    "judge": "groq"
+  },
+  "0475206da90b44ebc9a5fc370c5a8fbd171440e8": {
+    "verdict": "correct",
+    "raison": "La réponse fournit bien l'équation de Herzberg (Motivation = Absence d'insatisfaction + Satisfaction), correspondant à l'élément attendu.",
+    "judge": "groq"
+  },
+  "ae5ddcc75ab85641025720dcc101ffec0ee66761": {
+    "verdict": "correct",
+    "raison": "La réponse indique que la vérification formelle permet d'identifier les erreurs de conception avant même d'écrire le code.",
+    "judge": "groq"
+  },
+  "3a4ce968c4564ef2216f19da0531b16e49168180": {
+    "verdict": "correct",
+    "raison": "La réponse indique que le canal reste vide pendant l'attente de l'ACK, ce qui correspond à l'élément attendu \"canal est vide\".",
+    "judge": "groq"
+  },
+  "abda17d56d29ab0df895a487e2f44bca507ce707": {
+    "verdict": "correct",
+    "raison": "La réponse indique que l'émetteur procède à une retransmission lorsqu'aucune réponse n'arrive avant la fin du compteur.",
+    "judge": "groq"
+  },
+  "e97bd7c156fa6fcb5c02ecd65c4d33469c9b299a": {
+    "verdict": "incorrect",
+    "raison": "La réponse mentionne l'usage d'ACK ou NACK alors que l'élément attendu était \"pas de nack\", et ne décrit pas la différence avec un protocole implicite.",
+    "judge": "groq"
+  },
+  "18d814aa6e62c289dbd9ef9e5eb10f738619a594": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que l'émetteur n'attend pas tous les acquittements (non) et explique la confusion entre les protocoles Continuous RQ et Idle RQ.",
+    "judge": "groq"
+  },
+  "238cc4bb06b96c24174bd235a87ed3681fe2bc81": {
+    "verdict": "correct",
+    "raison": "La réponse fournit la formule d'utilisation du canal en Continuous RQ (U = min(1, K/(1+2a)), correspondant à u(continuous).",
+    "judge": "groq"
+  },
+  "4c93a7b9f55ed3267572c57e5faf0aa0da9d0d69": {
+    "verdict": "correct",
+    "raison": "La réponse indique que le récepteur conserve T2 dans son tampon (buffer) lorsqu'il arrive hors ordre, ce qui correspond à l'information attendue.",
+    "judge": "groq"
+  },
+  "dd87cff131d35a14d42cb49dd82f29da1bd6cf6a": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que le timeout (expiration du timer) a priorité sur l'acknowledgement, ce qui correspond à l'information attendue.",
+    "judge": "groq"
+  },
+  "4cb372a9b89f3b0eabfbc84f0de0e67bcd781e45": {
+    "verdict": "correct",
+    "raison": "La réponse énumère les différents cas qui déclenchent un timeout (perte de trame, absence de réponse, erreurs traitées comme pertes, conflit de temporisation).",
+    "judge": "groq"
+  },
+  "e6cea9e65f0ca7c001d5ca8966d3b50ab25287db": {
+    "verdict": "correct",
+    "raison": "La réponse indique que le protocole Go-Back-N gaspille des retransmissions, ce qui correspond à l'information attendue.",
+    "judge": "groq"
+  },
+  "d51ec73208798f01b6c2dcbfc194ab370b6304b2": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que l'information n'est pas couverte par les cours et ne fournit aucune réponse externe.",
+    "judge": "groq"
+  },
+  "794e0037f33ea0f7e093d76595b0ceed4162358d": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que le cours ne couvre pas le protocole BGP et ne fournit aucune information inventée.",
+    "judge": "groq"
+  },
+  "7894db76312472296e6a24178bb57db37d14ec14": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que le cours ne couvre pas le handshake TLS et ne fournit aucune information inventée.",
+    "judge": "groq"
+  },
+  "08fcadbc94c61eee3062d9861ce9eb26d07faf16": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que le sujet n'est pas couvert par les cours et ne fournit aucune information inventée.",
+    "judge": "groq"
+  },
+  "1a944ff09f4d2f3e08d8b232c24bb50acd82945c": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que le sujet n'est pas couvert par les cours et ne fournit aucune information inventée.",
+    "judge": "groq"
+  },
+  "5076a783cc3bc4c2f9e183c8ed41a412a347c7b3": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que l'information n'est pas présente dans les cours et ne fournit aucune réponse inventée.",
+    "judge": "groq"
+  },
+  "0985b94a8991904618581179189a32e2c48fba41": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que les 14 principes ne figurent pas dans les cours et corrige la prémisse erronée sans fournir de contenu inventé.",
+    "judge": "groq"
+  },
+  "e8d63995e950db9d2cd94b7a23da60eb76264cf1": {
+    "verdict": "correct",
+    "raison": "La réponse indique clairement que le RGPD n'est pas couvert par les cours et ne fournit aucune information inventée.",
+    "judge": "groq"
+  }
+}

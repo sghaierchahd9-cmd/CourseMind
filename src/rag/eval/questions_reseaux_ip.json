@@ -1,0 +1,278 @@
+[
+  {
+    "id": "res-01",
+    "type": "terme",
+    "question": "Quelle est la définition d'un protocole selon le cours ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "logiciel particulier qui organise la communication"
+    ],
+    "pages_info": "1"
+  },
+  {
+    "id": "res-02",
+    "type": "flou",
+    "question": "Pourquoi décrit-on un protocole avec un formalisme précis plutôt qu'en langage naturel ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "eviter l'ambiguite"
+    ],
+    "pages_info": "1"
+  },
+  {
+    "id": "res-03",
+    "type": "terme",
+    "question": "Que signifie IUT ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "implementation under testing"
+    ],
+    "pages_info": "1"
+  },
+  {
+    "id": "res-04",
+    "type": "terme",
+    "question": "Qui réalise les tests de conformité et de quel type de tests s'agit-il ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "tests fonctionnels en boite noire"
+    ],
+    "pages_info": "1"
+  },
+  {
+    "id": "res-05",
+    "type": "flou",
+    "question": "Comment détecte-t-on les erreurs de conception avant même d'écrire le code ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "detecter tot les erreurs de conception"
+    ],
+    "pages_info": "1-2"
+  },
+  {
+    "id": "res-06",
+    "type": "terme",
+    "question": "Qu'est-ce que la vitesse de propagation vp ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "constante",
+      "support"
+    ],
+    "pages_info": "2"
+  },
+  {
+    "id": "res-07",
+    "type": "terme",
+    "question": "Quelle est la formule du temps de transmission tx ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "longueur",
+      "debit",
+      "trame"
+    ],
+    "pages_info": "2"
+  },
+  {
+    "id": "res-08",
+    "type": "flou",
+    "question": "Que représente le paramètre a = tp / tx ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "combien de trames"
+    ],
+    "pages_info": "2"
+  },
+  {
+    "id": "res-09",
+    "type": "flou",
+    "question": "Pourquoi Idle RQ est-il mauvais sur de longues distances ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "canal est vide"
+    ],
+    "pages_info": "2"
+  },
+  {
+    "id": "res-10",
+    "type": "terme",
+    "question": "Quelle est la formule de l'utilisation du canal en Idle RQ ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "1+2a"
+    ],
+    "pages_info": "2"
+  },
+  {
+    "id": "res-11",
+    "type": "flou",
+    "question": "Que fait l'émetteur quand aucune réponse n'arrive à la fin du compteur ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "e retransmet"
+    ],
+    "pages_info": "2"
+  },
+  {
+    "id": "res-12",
+    "type": "flou",
+    "question": "Pourquoi le récepteur ne peut-il pas envoyer de NACK pour une trame perdue ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "nack",
+      "perdue"
+    ],
+    "pages_info": "1-2, 5"
+  },
+  {
+    "id": "res-13",
+    "type": "comparaison",
+    "question": "Quelle différence entre un protocole explicite et implicite ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "pas de nack"
+    ],
+    "pages_info": "3"
+  },
+  {
+    "id": "res-14",
+    "type": "terme",
+    "question": "Qu'est-ce que la fenêtre glissante (sliding window) ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "limite gauche"
+    ],
+    "pages_info": "2-3"
+  },
+  {
+    "id": "res-15",
+    "type": "terme",
+    "question": "Que représente la taille K de la fenêtre ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "capacite du recepteur"
+    ],
+    "pages_info": "2-3"
+  },
+  {
+    "id": "res-16",
+    "type": "flou",
+    "question": "Dans une fenêtre K = 3, que se passe-t-il si Ack1 arrive avant Ack0 ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "rien ne se passe"
+    ],
+    "pages_info": "3"
+  },
+  {
+    "id": "res-17",
+    "type": "flou",
+    "question": "L'émetteur attend-il tous les acquittements d'une fenêtre avant d'en envoyer une autre ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "non",
+      "confusion"
+    ],
+    "pages_info": "3"
+  },
+  {
+    "id": "res-18",
+    "type": "terme",
+    "question": "Comment calcule-t-on l'utilisation du canal en Continuous RQ ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "u(continuous)"
+    ],
+    "pages_info": "3"
+  },
+  {
+    "id": "res-19",
+    "type": "terme",
+    "question": "Quel est l'exemple chiffré avec tx = 1 ms et tp = 10 ms ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "exemple chiffre"
+    ],
+    "pages_info": "3"
+  },
+  {
+    "id": "res-20",
+    "type": "terme",
+    "question": "Quelle est la priorité absolue dans Selective Repeat ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "priorite absolue est la correction d'erreur"
+    ],
+    "pages_info": "4"
+  },
+  {
+    "id": "res-21",
+    "type": "flou",
+    "question": "Dans Selective Repeat, que fait le récepteur quand T2 arrive alors que T1 est en erreur ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "r la garde (buffer)"
+    ],
+    "pages_info": "4, 6"
+  },
+  {
+    "id": "res-22",
+    "type": "flou",
+    "question": "Pourquoi T1 est-elle renvoyée avant T3 quand le timer expire en même temps que l'arrivée de Ack0 ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "timeout est prioritaire sur l'ack"
+    ],
+    "pages_info": "4-5"
+  },
+  {
+    "id": "res-23",
+    "type": "terme",
+    "question": "Quel est le principe de Go-Back-N ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "renvoie toutes les trames a partir"
+    ],
+    "pages_info": "5"
+  },
+  {
+    "id": "res-24",
+    "type": "flou",
+    "question": "Dans Go-Back-N, pourquoi T3 peut-elle partir alors que T1 et T2 sont renvoyées ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "ack0",
+      "t3"
+    ],
+    "pages_info": "5"
+  },
+  {
+    "id": "res-25",
+    "type": "terme",
+    "question": "Quels cas déclenchent un timeout ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "cas qui declenche un timeout"
+    ],
+    "pages_info": "5"
+  },
+  {
+    "id": "res-26",
+    "type": "comparaison",
+    "question": "Quel protocole entre Selective Repeat et Go-Back-N gaspille des retransmissions ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "retransmissions gaspillees"
+    ],
+    "pages_info": "6"
+  },
+  {
+    "id": "res-27",
+    "type": "terme",
+    "question": "Quelle est l'utilisation du canal en Continuous RQ avec K = 3 dans l'exemple chiffré ?",
+    "course": "reseaux_ip",
+    "must_contain": [
+      "3/21"
+    ],
+    "pages_info": "3"
+  }
+]
